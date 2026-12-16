@@ -2,6 +2,8 @@ package com.wildcore.api.entity;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,7 +29,10 @@ public class Usuario {
     private String apellidos;
     private String correo;
     private String telefono;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String passwordHash;
+
     private Boolean activo;
     private LocalDate fechaRegistro;
 
